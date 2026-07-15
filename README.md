@@ -15,24 +15,22 @@ npm run dev
 npm run build
 ```
 
-Next.js generates the static site in `out/`. The build then mirrors it to `dist/` so the existing Cloudflare Pages output-directory configuration continues to work.
+Next.js generates standalone server output for the Cloudflare OpenNext adapter.
 
 The production fallback URL is `https://portfolio.anishbaniya6.workers.dev`. Set `NEXT_PUBLIC_SITE_URL` only if the public domain changes later.
 
 ## Cloudflare deployment
 
-This site is a static Next.js export, so it does not use the OpenNext Workers
-adapter. In Cloudflare Pages, use these build settings:
+This site deploys to Cloudflare Workers through the OpenNext adapter. In the
+Cloudflare Workers Builds settings, use:
 
-- Framework preset: `Next.js (Static HTML Export)`
-- Build command: `npm run build`
-- Build output directory: `dist`
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
 - Root directory: `/`
 
-Do not use `npx opennextjs-cloudflare build` for this repository. That command
-targets a Workers/OpenNext deployment and is not needed for a static export.
-If the Pages project was created with the regular `Next.js` preset, change it to
-`Next.js (Static HTML Export)` and redeploy.
+The OpenNext package is installed in the project, so the unscoped command above
+resolves its local `opennextjs-cloudflare` executable. You can also deploy from a
+local terminal with `npm run deploy`.
 
 ## Updating CV content
 
@@ -52,4 +50,4 @@ Edit those arrays to update content without touching animation or Three.js code.
 - `components/SmoothExperience.tsx` coordinates Lenis, GSAP reveals, and the scroll value consumed by the 3D camera.
 - `components/ProjectCaseStudy.tsx` owns expandable, cursor-responsive project cards.
 
-The build is a static export and remains compatible with the existing Cloudflare deployment. No Vercel-specific runtime features are required.
+The production build is packaged by OpenNext for the Cloudflare Workers runtime.

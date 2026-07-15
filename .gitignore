@@ -1,7 +1,10 @@
 node_modules/
 .next/
 out/
+.open-next/
+.wrangler/
 .vercel/
+cloudflare-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
