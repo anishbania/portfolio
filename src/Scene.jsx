@@ -1,69 +1,47 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Sparkles } from '@react-three/drei'
+import { Float, Line, RoundedBox, Sparkles, Text } from '@react-three/drei'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
-function Core() {
-  const group = useRef()
-  const orb = useRef()
-  const nodes = useMemo(() => [
-    [-2.2, 1.2, 0], [2.15, 1.45, -0.7], [-1.65, -1.65, -0.4],
-    [1.9, -1.35, 0.25], [0.15, 2.35, -1], [0.25, -2.4, -0.8],
-  ], [])
-  const lineGeometry = useMemo(() => {
-    const points = []
-    nodes.forEach((node) => {
-      points.push(new THREE.Vector3(0, 0, 0), new THREE.Vector3(...node))
-    })
-    return new THREE.BufferGeometry().setFromPoints(points)
-  }, [nodes])
+function CodeScreen() {
+  return <group position={[0, .25, 0]} rotation={[-.05, 0, 0]}>
+    <RoundedBox args={[2.55, 1.55, .16]} radius={.12} smoothness={4}><meshPhysicalMaterial color="#10211f" roughness={.22} metalness={.55} /></RoundedBox>
+    <mesh position={[0, 0, .09]}><planeGeometry args={[2.25, 1.25]} /><meshBasicMaterial color="#071210" /></mesh>
+    <Text position={[-.96, .46, .102]} fontSize={.12} color="#78e7ba" anchorX="left">public class Engineer</Text>
+    <Text position={[-.96, .17, .102]} fontSize={.1} color="#dcebe5" anchorX="left">BuildAsync(system);</Text>
+    <Text position={[-.96, -.1, .102]} fontSize={.1} color="#6dd6ff" anchorX="left">await ShipToCloud();</Text>
+    <Text position={[-.96, -.37, .102]} fontSize={.1} color="#f3b861" anchorX="left">return Reliable;</Text>
+    <mesh position={[0, -1.02, .2]} rotation={[-.2, 0, 0]}><boxGeometry args={[2.9, .95, .1]} /><meshPhysicalMaterial color="#1b302c" roughness={.28} metalness={.65} /></mesh>
+    <mesh position={[0, -.94, .31]} rotation={[-.2, 0, 0]}><planeGeometry args={[.72, .36]} /><meshBasicMaterial color="#0a1715" /></mesh>
+  </group>
+}
 
-  useFrame((state, delta) => {
-    if (!group.current) return
-    group.current.rotation.y += delta * 0.08
-    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, state.pointer.y * 0.12, 0.03)
-    group.current.rotation.z = THREE.MathUtils.lerp(group.current.rotation.z, -state.pointer.x * 0.08, 0.03)
-    orb.current.rotation.x += delta * 0.16
-    orb.current.rotation.y -= delta * 0.12
+function Database({ position }) {
+  return <group position={position}>{[.2, 0, -.2].map(y => <mesh key={y} position={[0, y, 0]}><cylinderGeometry args={[.42, .42, .16, 32]} /><meshPhysicalMaterial color="#78e7ba" roughness={.25} metalness={.5} /></mesh>)}</group>
+}
+
+function ServerRack({ position }) {
+  return <group position={position}><RoundedBox args={[.82, 1.45, .58]} radius={.08}><meshPhysicalMaterial color="#172b28" roughness={.3} metalness={.6} /></RoundedBox>{[-.48,-.16,.16,.48].map((y,i)=><group key={y} position={[0,y,.31]}><mesh><boxGeometry args={[.62,.19,.04]} /><meshBasicMaterial color="#0a1413" /></mesh><mesh position={[-.23,0,.03]}><sphereGeometry args={[.035,12,12]} /><meshBasicMaterial color={i%2?'#6dd6ff':'#78e7ba'} /></mesh></group>)}</group>
+}
+
+function Cloud({ position }) {
+  return <group position={position}>{[[-.3,0,.27],[0,.13,.36],[.34,0,.27],[0,-.15,.42]].map((p,i)=><mesh key={i} position={[p[0],p[1],0]}><sphereGeometry args={[p[2],20,20]} /><meshPhysicalMaterial color="#6dd6ff" roughness={.2} metalness={.15} transparent opacity={.92} /></mesh>)}</group>
+}
+
+function Workstation() {
+  const root = useRef()
+  const targets = useMemo(() => [[-2.6,1.4,0],[2.55,1.35,0],[-2.45,-1.35,.1],[2.5,-1.35,0]],[])
+  useFrame((state) => {
+    root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, state.pointer.x * .12, .035)
+    root.current.rotation.x = THREE.MathUtils.lerp(root.current.rotation.x, -state.pointer.y * .07, .035)
   })
-
-  return (
-    <group ref={group}>
-      <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.5}>
-        <mesh ref={orb}>
-          <icosahedronGeometry args={[1.06, 2]} />
-          <meshPhysicalMaterial color="#90f5ca" roughness={0.16} metalness={0.18} transmission={0.18} wireframe />
-        </mesh>
-        <mesh rotation={[Math.PI / 2.5, 0.2, 0]}>
-          <torusGeometry args={[1.55, 0.012, 8, 160]} />
-          <meshBasicMaterial color="#f7bd6d" />
-        </mesh>
-        <mesh rotation={[-0.45, 0.55, 0.6]}>
-          <torusGeometry args={[1.9, 0.008, 8, 160]} />
-          <meshBasicMaterial color="#69d9ff" transparent opacity={0.65} />
-        </mesh>
-        <lineSegments geometry={lineGeometry}>
-          <lineBasicMaterial color="#71b99f" transparent opacity={0.32} />
-        </lineSegments>
-        {nodes.map((position, index) => (
-          <mesh position={position} key={index}>
-            <sphereGeometry args={[index % 2 ? 0.11 : 0.075, 20, 20]} />
-            <meshBasicMaterial color={index % 2 ? '#f7bd6d' : '#72e9bb'} />
-          </mesh>
-        ))}
-      </Float>
-    </group>
-  )
+  return <group ref={root}>
+    {targets.map((point,i)=><Line key={i} points={[[0,0,0],point]} color={i%2?'#6dd6ff':'#78e7ba'} lineWidth={.7} transparent opacity={.5} />)}
+    <Float speed={1.25} floatIntensity={.22} rotationIntensity={.04}><CodeScreen /></Float>
+    <Database position={targets[0]} /><Cloud position={targets[1]} /><ServerRack position={targets[2]} />
+    <group position={targets[3]}><mesh rotation={[0,0,.3]}><torusKnotGeometry args={[.32,.075,80,12]} /><meshPhysicalMaterial color="#f3b861" roughness={.2} metalness={.55} /></mesh></group>
+    <mesh rotation={[Math.PI/2,0,0]} position={[0,-.1,-.35]}><torusGeometry args={[2.12,.009,8,180]} /><meshBasicMaterial color="#78e7ba" transparent opacity={.22} /></mesh>
+  </group>
 }
 
-export default function Scene() {
-  return (
-    <Canvas camera={{ position: [0, 0, 7.2], fov: 42 }} dpr={[1, 1.7]} gl={{ antialias: true, alpha: true }}>
-      <ambientLight intensity={1.4} />
-      <pointLight position={[3, 4, 4]} intensity={24} color="#76e4b9" />
-      <pointLight position={[-4, -3, 2]} intensity={12} color="#f5b75f" />
-      <Sparkles count={55} scale={7} size={1.5} speed={0.22} opacity={0.32} color="#e5fff5" />
-      <Core />
-    </Canvas>
-  )
-}
+export default function Scene(){return <Canvas camera={{position:[0,.1,8],fov:42}} dpr={[1,1.6]} gl={{antialias:true,alpha:true}}><ambientLight intensity={1.35}/><pointLight position={[4,5,5]} intensity={38} color="#78e7ba"/><pointLight position={[-4,-2,3]} intensity={18} color="#f3b861"/><Sparkles count={42} scale={7} size={1.25} speed={.18} opacity={.28}/><Workstation/></Canvas>}
