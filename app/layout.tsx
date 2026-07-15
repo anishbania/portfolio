@@ -5,18 +5,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.anishbani
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Anish Baniya — Senior .NET Backend Engineer",
-  description: "Senior .NET Backend Engineer building secure APIs, real-time infrastructure, high-performance SQL paths, and production-ready cloud systems.",
+  title: "Anish Baniya — Software Engineer",
+  description: "Software Engineer building dependable APIs, real-time platforms, cloud systems, and AI-enabled products with .NET, SQL Server, and Azure.",
   keywords: ["Anish Baniya", ".NET developer", "backend engineer", "C#", "ASP.NET Core", "SQL Server", "Azure", "Kathmandu"],
   authors: [{ name: "Anish Baniya" }],
   openGraph: {
-    title: "Anish Baniya — Senior .NET Backend Engineer",
+    title: "Anish Baniya — Software Engineer",
     description: "Backend systems engineered for clarity, scale, and production reliability.",
     type: "website",
     url: siteUrl,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Anish Baniya, Senior .NET Backend Engineer" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Anish Baniya, Software Engineer" }],
   },
-  twitter: { card: "summary_large_image", title: "Anish Baniya — Senior .NET Backend Engineer", description: "Backend systems engineered for clarity, scale, and production reliability.", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Anish Baniya — Software Engineer", description: "Dependable software engineered for clarity, scale, and production reliability.", images: ["/opengraph-image"] },
   alternates: { canonical: siteUrl },
 };
 

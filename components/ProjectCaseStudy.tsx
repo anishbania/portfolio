@@ -32,7 +32,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
         {project.architecture.map((item, index) => <div key={item}><span>{item}</span>{index < project.architecture.length - 1 && <ArrowRight aria-hidden="true" />}</div>)}
       </div>
       <div className="case-outcome"><span>Engineering outcome</span><strong>{project.outcome}</strong></div>
-      <button className="case-toggle" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls={panelId}>{expanded ? "Hide engineering details" : `View all ${project.contributions.length} engineering details`}<ChevronDown className={expanded ? "rotated" : ""} /></button>
+      <button className="case-toggle" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls={panelId}>{expanded ? "Hide engineering details" : "View engineering details"}<ChevronDown className={expanded ? "rotated" : ""} /></button>
       <AnimatePresence initial={false}>{expanded && <motion.div id={panelId} className="case-details" initial={reduced ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
         {project.contributions.map((item) => <p key={item}><Check aria-hidden="true" />{item}</p>)}
       </motion.div>}</AnimatePresence>

@@ -1,6 +1,6 @@
 # Anish Baniya — Portfolio
 
-A recruiter-focused portfolio for a Senior .NET Backend Engineer, built with Next.js App Router, React 19, TypeScript, Tailwind CSS, Motion, GSAP ScrollTrigger, Lenis, and React Three Fiber.
+A recruiter-focused portfolio for a Software Engineer, built with Next.js App Router, React 19, TypeScript, Tailwind CSS, Motion, GSAP ScrollTrigger, Lenis, and React Three Fiber.
 
 ## Local development
 
@@ -24,13 +24,13 @@ The production fallback URL is `https://portfolio.anishbaniya6.workers.dev`. Set
 This site deploys to Cloudflare Workers through the OpenNext adapter. In the
 Cloudflare Workers Builds settings, use:
 
-- Build command: `npx opennextjs-cloudflare build`
-- Deploy command: `npx opennextjs-cloudflare deploy`
+- Build command: leave blank (the deploy script performs the build)
+- Deploy command: `npm run deploy`
 - Root directory: `/`
 
-The OpenNext package is installed in the project, so the unscoped command above
-resolves its local `opennextjs-cloudflare` executable. You can also deploy from a
-local terminal with `npm run deploy`.
+The `deploy` script runs the OpenNext build and deployment in one process. Do not
+use `opennextjs-cloudflare deploy` by itself: that command expects the generated
+`.open-next` build artifacts to already exist in the same environment.
 
 ## Updating CV content
 

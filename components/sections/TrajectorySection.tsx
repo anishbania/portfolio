@@ -4,10 +4,10 @@ export default function TrajectorySection() {
   return <section className="section shell trajectory-section" id="trajectory" aria-labelledby="trajectory-title">
     <div className="section-heading" data-reveal>
       <div>
-        <p className="section-intro"><span>03</span>Engineering trajectory</p>
+        <p className="section-intro"><span>05</span>Engineering trajectory</p>
         <h2 id="trajectory-title">Production discipline,<br /><em>applied to AI.</em></h2>
       </div>
-      <p>A deliberate transition built on backend fundamentals—not a reset of them.</p>
+      <p>Where a strong systems foundation is heading next.</p>
     </div>
     <div className="trajectory-grid">
       <article data-reveal><span>01 / Foundation</span><ServerCog aria-hidden="true" /><h3>Backend systems</h3><p>APIs, data performance, asynchronous workflows, testing, security, delivery, and observability.</p></article>
