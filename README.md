@@ -19,6 +19,21 @@ Next.js generates the static site in `out/`. The build then mirrors it to `dist/
 
 The production fallback URL is `https://portfolio.anishbaniya6.workers.dev`. Set `NEXT_PUBLIC_SITE_URL` only if the public domain changes later.
 
+## Cloudflare deployment
+
+This site is a static Next.js export, so it does not use the OpenNext Workers
+adapter. In Cloudflare Pages, use these build settings:
+
+- Framework preset: `Next.js (Static HTML Export)`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
+
+Do not use `npx opennextjs-cloudflare build` for this repository. That command
+targets a Workers/OpenNext deployment and is not needed for a static export.
+If the Pages project was created with the regular `Next.js` preset, change it to
+`Next.js (Static HTML Export)` and redeploy.
+
 ## Updating CV content
 
 All recruiter-facing facts live in [`app/content.ts`](app/content.ts):
